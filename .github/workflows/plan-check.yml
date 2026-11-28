@@ -20,12 +20,9 @@ jobs:
         run: |
           git diff --name-only "origin/$BASE...HEAD" > changed.txt
           cat changed.txt
-          if grep -q '^docs/plans/' changed.txt; then
+          if ! grep -q '^docs/plans/' changed.txt; then
             echo "Not a plan pull request: nothing to check."
             exit 0
-          else
-            echo "Non-plan files changed."
-            exit 1
           fi
           if grep -v '^docs/plans/' changed.txt; then
             echo "A plan pull request may change only docs/plans/."

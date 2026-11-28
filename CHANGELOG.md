@@ -4,6 +4,7 @@ What changed for the people who use IncidentDesk: on-call engineers, support and
 
 ## Unreleased
 
+- Ordinary changes no longer fail the plan-only pull request check.
 - Customer-facing incidents keep their priority uplift at night and on weekends.
 
 ## 1.4.0
