@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: Writes unit tests for incident-desk.it changes only files in tests.
+description: Writes unit tests for incident-desk. It changes only files in tests.
 tools: ["*"]
 ---
 
