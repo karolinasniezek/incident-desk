@@ -1,7 +1,6 @@
 ---
-
 name: security-reviewer
-description: : Reviews one pull request for security problems and reports them. It reads, it never changes files.
+description: Reviews one pull request for security problems and reports them. It reads, it never changes files.
 tools: ["read", "search"]
 ---
 
