@@ -1,4 +1,4 @@
-"""The examples table of docs/priority-rules.md as tests."""
+"""The examples tests table of docs/priority-rules.md as tests."""
 
 from incidentdesk.priority import compute_priority
 from tests.conftest import chicago
