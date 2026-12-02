@@ -5,10 +5,6 @@ on:
     types: [completed]
     workflows: ["CI"]
 
-permissions:
-  contents: read
-  copilot-requests: write
-
 jobs:
   explain:
     if: >-
@@ -17,6 +13,7 @@ jobs:
 
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       actions: read
     steps:
       - name: Checkout repository
@@ -26,12 +23,15 @@ jobs:
       - name: Install Copilot CLI
         run: npm install -g @github/copilot
       - name: ask Copilot to explain failed tests
-        run: >
-          copilot -s -p "CI run $RUN_ID failed. 
+        run: |
+          until copilot -s -p "CI run $RUN_ID failed. 
           Read its failed log with gh run view $RUN_ID --log-failed and the code it points to.
           In at most 120 words say which test failed, why and the smallest fix.
-          Do not change any file."
-          --allow-tool='shell(gh run view:*)' | tree explanation.md
+          Do not change any file. --allow-tool='shell(gh run view:*)' > explanation.md; do
+          echo "Copilot failed. Try again in 20 seconds."
+          sleep 20
+          done
+          cat explanation.md
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
