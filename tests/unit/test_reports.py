@@ -1,6 +1,4 @@
-from datetime import date, timedelta
-
-import pytz
+from datetime import date, datetime, timedelta, timezone
 
 from incidentdesk.reports.daily import daily_report, day_bounds
 from incidentdesk.reports.mttr import mttr_by_service
@@ -11,7 +9,17 @@ from tests.conftest import chicago, make_incident
 def test_a_local_day_is_25_hours_when_clocks_go_back():
     start, end = day_bounds(date(2026, 11, 1))
     assert end - start == timedelta(hours=25)
-    assert start.tzinfo == pytz.utc
+    assert start == datetime(2026, 11, 1, 5, tzinfo=timezone.utc)
+    assert end == datetime(2026, 11, 2, 6, tzinfo=timezone.utc)
+    assert start.utcoffset() == end.utcoffset() == timedelta(0)
+
+
+def test_a_local_day_is_23_hours_when_clocks_go_forward():
+    start, end = day_bounds(date(2026, 3, 8))
+    assert start == datetime(2026, 3, 8, 6, tzinfo=timezone.utc)
+    assert end == datetime(2026, 3, 9, 5, tzinfo=timezone.utc)
+    assert start.utcoffset() == end.utcoffset() == timedelta(0)
+    assert end - start == timedelta(hours=23)
 
 
 def test_daily_report_counts_by_local_day():
